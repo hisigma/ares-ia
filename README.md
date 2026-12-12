@@ -62,6 +62,24 @@ O ARES usa o Ollama para executar modelos no computador. No Windows 10 ou 11 de 
 
 O tamanho do download é espaço em disco. A memória em uso também depende da quantização, do tamanho do contexto e do hardware. Se o modelo estiver lento ou falhar ao carregar, experimente uma variante menor ou uma conversa mais curta. Após o download, a inferência local pode rodar sem internet e dispensa chave de API de nuvem.
 
+### Modelos locais de maior porte
+
+A Biblioteca também reúne modelos para tarefas que exigem mais capacidade de raciocínio, programação ou análise de imagens. Procure pela tag exata na Biblioteca. Os tamanhos abaixo são **estimativas do catálogo do ARES** e podem variar com a variante e a quantização. Confira o tamanho apresentado antes de baixar.
+
+| Modelo | Espaço estimado | Quando experimentar |
+| --- | ---: | --- |
+| deepseek-r1:671b | ~436 GB | Raciocínio em várias etapas, problemas matemáticos e planejamento. [DeepSeek-R1 no Ollama](https://ollama.com/library/deepseek-r1) |
+| qwen3-coder:480b | ~312 GB | Programação, revisão de código e tarefas com contexto amplo. [Qwen3-Coder no Ollama](https://ollama.com/library/qwen3-coder) |
+| llama3.1:405b | ~263 GB | Instruções de propósito geral, síntese de texto e conversas longas. [Llama 3.1 no Ollama](https://ollama.com/library/llama3.1) |
+| qwen3.5:122b | ~81 GB | Raciocínio, código e análise multimodal em clientes com suporte a imagens. [Qwen3.5 no Ollama](https://ollama.com/library/qwen3.5) |
+| gpt-oss:120b | ~65 GB | Raciocínio e programação em uma estação com bastante memória. [GPT-OSS no Ollama](https://ollama.com/library/gpt-oss) |
+| deepseek-r1:70b | ~46 GB | Uma variante da família DeepSeek-R1 para comparar em tarefas de raciocínio. [DeepSeek-R1 no Ollama](https://ollama.com/library/deepseek-r1) |
+| qwen3.5:35b | ~22 GB | Alternativa intermediária para comparar em tarefas de código e raciocínio. [Qwen3.5 no Ollama](https://ollama.com/library/qwen3.5) |
+| qwen3-coder:30b | ~20 GB | Alternativa da família Qwen3-Coder para programação com menor espaço em disco. [Qwen3-Coder no Ollama](https://ollama.com/library/qwen3-coder) |
+
+Os modelos de centenas de bilhões de parâmetros são voltados a estações ou servidores com muita memória. Além do espaço em disco, reserve RAM e/ou VRAM para os pesos e para o contexto. Quanto mais longa a conversa, maior pode ser o consumo de memória. A Biblioteca mostra uma estimativa de compatibilidade. Vale começar com um contexto curto e aumentar aos poucos.
+
+
 ## Como usar o DUO
 
 1. Baixe um modelo pela **Biblioteca** e cadastre um provedor em **Provedores**.
