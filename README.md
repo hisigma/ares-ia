@@ -30,6 +30,23 @@ No modo **API sempre**, o DUO usa um modelo local para enxugar o histórico ante
 
 A diferença foi de **25,5% nos tokens de entrada** numa conversa sintética com o NVIDIA Nemotron via OpenRouter, em chamadas sem streaming. O percentual varia com o histórico e o modelo. Essa medição cobre tokens de entrada em uma amostra. Qualidade geral das respostas e economia na cobrança total exigem medições adicionais.
 
+### DUO Intelligence
+
+**Exemplo ilustrativo com dados fictícios** para visualizar a economia ao longo de 30 dias.
+
+```text
+DUO Intelligence                     Últimos 30 dias
+
+Tokens de entrada poupados                  284.520
+Economia estimada                         US$ 12,84
+Solicitações resolvidas localmente              342
+Redução média de contexto                     27,8%
+
+█████████████████░░░░░░░░  68% do orçamento disponível
+```
+
+Na versão 2.0, abra **Consumo** para acompanhar a sessão, o dia e o mês. O painel mostra tokens informados e estimados, a estimativa de tokens poupados pelo DUO e os custos que os provedores reportaram.
+
 ## Novidades da versão 2.0
 
 | Onde encontrar | Como usar |
