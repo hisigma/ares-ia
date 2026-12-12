@@ -3,6 +3,14 @@
 <p align="center"><strong>IA local e na nuvem em um só app para Windows</strong></p>
 <p align="center"><a href="https://github.com/hisigma/ares-ia/releases/latest"><img alt="Baixar para Windows" src="https://img.shields.io/badge/Baixar-Windows-2563eb?logo=github"></a></p>
 
+
+<p align="center">
+<a href="#instalação">Instalação</a> ·
+<a href="#modelos-locais">Modelos locais</a> ·
+<a href="#como-usar-o-duo">DUO</a> ·
+<a href="#provedores-de-nuvem">Provedores</a> ·
+<a href="#comunidade">Code Nexus</a>
+</p>
 ## DUO · Cerca de 25% menos tokens de entrada em um teste
 
 No modo **API sempre**, o DUO usa um modelo local para enxugar o histórico antes de enviá-lo ao modelo de nuvem escolhido. Ele preserva as mensagens do usuário, os quatro turnos finais e blocos de código delimitados. A resposta continua a cargo do modelo de API.
@@ -34,6 +42,68 @@ A diferença foi de **25,5% nos tokens de entrada** numa conversa sintética com
 
 O instalador ocupa cerca de 219 MB e vem sem modelos locais pré-baixados. O download inicial de cada modelo precisa de internet. O instalador desta versão é distribuído sem assinatura digital.
 
+## Modelos locais
+
+O ARES usa o Ollama para executar modelos no computador. No Windows 10 ou 11 de 64 bits, o primeiro uso local começa pela **Biblioteca**.
+
+1. Abra **Biblioteca** e escolha um modelo. Confira o tamanho do download e o indicador de compatibilidade com seu PC.
+2. Clique em **Baixar**. Se o Ollama ainda estiver ausente, confirme a instalação quando o ARES solicitar. O instalador do ARES baixa o runtime e os modelos sob demanda.
+3. Aguarde o modelo aparecer em **Instalados**. Volte ao chat, selecione **Local** e escolha o modelo baixado.
+4. Envie um pedido de teste, como “Resuma este parágrafo em três frases”. A primeira resposta pode demorar enquanto o modelo é carregado.
+
+| Modelo na biblioteca | Quando experimentar |
+| --- | --- |
+| Qwen2.5 0.5B · qwen2.5:0.5b | Testes rápidos, respostas curtas e tarefas com poucas instruções. |
+| Qwen3.5 0.8B · qwen3.5:0.8b | Conversas simples em computadores com menos memória disponível. |
+| Qwen3.5 2B · qwen3.5:2b | Resumos curtos, rascunhos e perguntas sobre trechos de código. |
+| Qwen3.5 4B · qwen3.5:4b | Ponto de partida para tarefas mais variadas, inclusive como modelo local no DUO. |
+| Llama 3.2 3B · llama3.2:3b | Alternativa para comparar reescrita, resumo e conversa. |
+| Qwen2.5 7B · qwen2.5:7b | Experimente se houver memória livre e você quiser comparar respostas a pedidos com mais instruções. |
+
+O tamanho do download é espaço em disco. A memória em uso também depende da quantização, do tamanho do contexto e do hardware. Se o modelo estiver lento ou falhar ao carregar, experimente uma variante menor ou uma conversa mais curta. Após o download, a inferência local pode rodar sem internet e dispensa chave de API de nuvem.
+
+## Como usar o DUO
+
+1. Baixe um modelo pela **Biblioteca** e cadastre um provedor em **Provedores**.
+2. No chat, selecione **DUO**, escolha o modelo local e o modelo de API.
+3. Escolha como os modelos dividem o trabalho.
+
+| Modo DUO | O que acontece |
+| --- | --- |
+| **API sempre · reduzir contexto** | O modelo local ajuda a enxugar o histórico. O modelo de nuvem gera a resposta. É o modo avaliado no teste de 25,5%. |
+| **Economia** | O modelo local pode responder a pedidos simples. O DUO também pode resumir o histórico antes de recorrer à API. |
+| **Qualidade** | O modelo local refina o pedido e a API gera a resposta. |
+
+Para comparar consumo, use a mesma conversa e o mesmo modelo de nuvem com e sem DUO. Compare os tokens de entrada reportados pelo provedor nas duas chamadas.
+
+## Provedores de nuvem
+
+1. Em **Provedores**, clique em **Adicionar provedor** e escolha um preset, como **NVIDIA**, ou preencha uma conexão personalizada.
+2. Cadastre sua própria chave. Para um provedor personalizado, confira a URL base, o protocolo e o cabeçalho de autenticação exigidos.
+3. Busque os modelos. Se o serviço não oferecer catálogo, informe o ID exato do modelo manualmente.
+4. Selecione o modelo no chat em **Nuvem** ou como modelo de API do **DUO**.
+
+Conexões personalizadas dependem dos protocolos aceitos pelo ARES, como OpenAI Chat Completions e OpenAI Responses. A API de nuvem recebe o conteúdo usado para gerar a resposta e aplica seus próprios limites, permissões e preços.
+
+## Arquivos e ações locais
+
+O **Root Mode** fica no chat e começa desativado. Ao habilitá-lo para trabalhar com arquivos, indique o nome, o formato, o conteúdo e a pasta de destino. Confira o resultado na lista de ações do chat e abra o arquivo criado.
+
+- “Crie um arquivo chamado boas-vindas.pdf na minha Área de Trabalho com o texto Bem-vindo ao ARES.”
+- “Crie em Documentos uma planilha tarefas.xlsx com as colunas Tarefa e Status e duas linhas de exemplo.”
+- “Crie um ZIP em Downloads com um texto de apresentação.”
+
+O **Monitor** ajuda a conferir a disponibilidade e a latência dos provedores quando um modelo não responde. A integração de presença do Discord pode exibir a atividade do ARES com o cliente Discord aberto.
+
+
 ## Suporte
 
 Abra uma [issue](https://github.com/hisigma/ares-ia/issues/new) com a versão do ARES, a versão do Windows, o provedor e os passos para reproduzir. Remova chaves de API e dados pessoais do relato.
+
+## Comunidade
+
+Compartilhe configurações de modelos locais e dúvidas com a comunidade. [Entrar no Discord do Code Nexus](https://discord.gg/codenexus).
+
+## Star History
+
+[![Histórico de estrelas do ARES IA](https://api.star-history.com/svg?repos=hisigma/ares-ia&type=Date)](https://www.star-history.com/#hisigma/ares-ia&Date)
