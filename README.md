@@ -120,7 +120,13 @@ Abra uma [issue](https://github.com/hisigma/ares-ia/issues/new) com a versão do
 
 ## Comunidade
 
-Compartilhe configurações de modelos locais e dúvidas com a comunidade. [Entrar no Discord do Code Nexus](https://discord.gg/codenexus).
+<p align="center">
+  <a href="https://discord.gg/codenexus">
+    <img src="assets/code-nexus-discord.svg" alt="Entrar no Discord do Code Nexus" width="380">
+  </a>
+</p>
+
+Compartilhe suas configurações do ARES, descubra modelos locais e troque experiências com a comunidade.
 
 ## Star History
 
