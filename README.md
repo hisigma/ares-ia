@@ -139,6 +139,20 @@ Se a preparação local falhar, a chamada à API é interrompida. Confira o mode
 
 Para comparar consumo, use a mesma conversa e o mesmo modelo de nuvem com e sem DUO. Compare os tokens de entrada reportados pelo provedor nas duas chamadas.
 
+### Modo Prompt na prática
+
+1. Selecione a API e o modelo de nuvem no topo do chat.
+2. Ative **DUO**, escolha um modelo local baixado e selecione **Prompt**.
+3. Envie o pedido. O modelo local prepara orientações para a resposta, preservando o pedido original. A API usa o texto preparado para responder.
+4. Abra **Ver prompt enviado** na resposta para conferir as orientações acrescentadas.
+
+![Modo Prompt com Qwen2.5 Coder local e NVIDIA Nemotron via OpenRouter. A captura mostra as orientações enviadas à API e o resultado.](assets/prompt.png)
+
+A captura mostra o Qwen2.5 Coder 1.5B preparando as orientações com o Root ativo e o NVIDIA Nemotron respondendo via OpenRouter. A execução foi concluída em 102 segundos. O caminho local foi ocultado na imagem.
+
+Na versão **2.1.1**, o indicador acima da caixa de mensagem mostra a etapa atual e o tempo decorrido enquanto o Qwen prepara o prompt, a API processa o pedido ou o Root executa uma ação.
+
+
 ## Provedores de nuvem
 
 1. Em **Provedores**, clique em **Adicionar provedor** e escolha um preset, como **NVIDIA**, ou preencha uma conexão personalizada.
