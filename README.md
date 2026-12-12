@@ -30,6 +30,23 @@ No modo **API sempre**, o DUO usa um modelo local para enxugar o histórico ante
 
 A diferença foi de **25,5% nos tokens de entrada** numa conversa sintética com o NVIDIA Nemotron via OpenRouter, em chamadas sem streaming. O percentual varia com o histórico e o modelo. Essa medição cobre tokens de entrada em uma amostra. Qualidade geral das respostas e economia na cobrança total exigem medições adicionais.
 
+## Novidades da versão 2.0
+
+| Onde encontrar | Como usar |
+| --- | --- |
+| **Projetos** | Dê um nome ao projeto, escreva preferências e marque a opção de mover a conversa atual, se desejar. Novas conversas iniciadas dentro do projeto herdam essas instruções. |
+| **Anexos** | Arraste até cinco arquivos para a caixa de mensagem. O limite por arquivo é de 5 MB para imagens e 512 KB para texto. Revise os anexos antes de enviar. |
+| **Arena** | Selecione dois modelos e digite um pedido. Compare as respostas e o tempo de cada chamada. Clique em **Continuar no chat** para abrir uma conversa com a resposta escolhida. |
+| **Consumo** | Veja os totais da sessão, do dia e do mês. Informe a cotação do dólar para converter em reais os valores enviados pelas APIs. |
+| **Biblioteca → Comparar** | Selecione até três modelos e confira a memória e a velocidade estimadas para o hardware. |
+| **Ferramentas** | Pesquise na conversa atual, abra a impressão do Windows ou consulte a versão mais recente publicada no GitHub. |
+| **Ouvir** | Use uma voz local em português para ler a resposta. Para interromper, abra **Ferramentas → Parar leitura**. |
+
+**Memória e privacidade.** As instruções ficam salvas neste dispositivo. O chat comum do projeto inclui essas instruções em cada envio, inclusive para a nuvem. Para apagá-las, limpe o campo e salve. Ao excluir um projeto, suas conversas continuam disponíveis em **Todas as conversas**.
+
+**Custos.** A Arena envia o pedido aos dois modelos sem incluir o histórico. As duas chamadas podem gerar cobrança e continuam se a janela for fechada. O painel soma os custos disponíveis do chat e da Arena e sinaliza as respostas sem preço. Consulte a fatura do provedor para obter o total cobrado.
+
+
 ## O que o ARES faz
 
 | Recurso | Como usar |
@@ -96,6 +113,7 @@ Os modelos de centenas de bilhões de parâmetros são voltados a estações ou 
 
 | Modo DUO | O que acontece |
 | --- | --- |
+| **Automático** | Usa o tamanho do histórico e palavras do pedido para escolher uma das três estratégias abaixo. No Root, usa redução de contexto. |
 | **API sempre · reduzir contexto** | O modelo local ajuda a enxugar o histórico. O modelo de nuvem gera a resposta. É o modo avaliado no teste de 25,5%. |
 | **Economia** | O modelo local pode responder a pedidos simples. O DUO também pode resumir o histórico antes de recorrer à API. |
 | **Qualidade** | O modelo local refina o pedido e a API gera a resposta. |
@@ -112,6 +130,8 @@ Para comparar consumo, use a mesma conversa e o mesmo modelo de nuvem com e sem 
 Conexões personalizadas dependem dos protocolos aceitos pelo ARES, como OpenAI Chat Completions e OpenAI Responses. A API de nuvem recebe o conteúdo usado para gerar a resposta e aplica seus próprios limites, permissões e preços.
 
 ## Arquivos e ações locais
+
+Em pedidos simples reconhecidos pelo ARES, confira a prévia do destino e do conteúdo antes de confirmar a criação. Outras ações seguem as permissões do agente.
 
 O **Root Mode** fica no chat e começa desativado. Ao habilitá-lo para trabalhar com arquivos, indique o nome, o formato, o conteúdo e a pasta de destino. Confira o resultado na lista de ações do chat e abra o arquivo criado.
 
