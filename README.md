@@ -3,6 +3,14 @@
 <p align="center"><strong>IA local e na nuvem em um só app para Windows</strong></p>
 <p align="center"><a href="https://github.com/hisigma/ares-ia/releases/latest"><img alt="Baixar para Windows" src="https://img.shields.io/badge/Baixar-Windows-2563eb?logo=github"></a></p>
 
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=uQPn4x6DNlo">
+    <img src="assets/tutorial-ares.jpg" alt="Tutorial do ARES IA no YouTube" width="480">
+  </a>
+  <br>
+  <a href="https://www.youtube.com/watch?v=uQPn4x6DNlo"><strong>▶ Assistir ao tutorial do ARES IA no YouTube</strong></a>
+</p>
+
 
 <p align="center">
 <a href="#instalação">Instalação</a> ·
