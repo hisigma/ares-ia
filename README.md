@@ -21,14 +21,14 @@
 </p>
 ## DUO · Cerca de 25% menos tokens de entrada em um teste
 
-No modo **API sempre**, o DUO usa um modelo local para enxugar o histórico antes de enviá-lo ao modelo de nuvem escolhido. Ele preserva as mensagens do usuário, os quatro turnos finais e blocos de código delimitados. A resposta continua a cargo do modelo de API.
+No modo **Economia** da versão 2.1, o DUO usa um modelo local para enxugar o histórico antes de enviá-lo ao modelo de nuvem escolhido. A compactação do histórico preserva os quatro turnos finais e blocos de código delimitados. A resposta continua a cargo do modelo de API.
 
 | Medição no OpenRouter | Contexto completo | Contexto com DUO |
 | --- | ---: | ---: |
 | Tokens de entrada | 326 | 243 |
 | Dados recuperados da conversa | 3 de 3 | 3 de 3 |
 
-A diferença foi de **25,5% nos tokens de entrada** numa conversa sintética com o NVIDIA Nemotron via OpenRouter, em chamadas sem streaming. O percentual varia com o histórico e o modelo. Essa medição cobre tokens de entrada em uma amostra. Qualidade geral das respostas e economia na cobrança total exigem medições adicionais.
+No teste anterior com o modo API sempre, a diferença foi de **25,5% nos tokens de entrada** numa conversa sintética com o NVIDIA Nemotron via OpenRouter, em chamadas sem streaming. O percentual varia com o histórico e o modelo. Essa medição cobre tokens de entrada em uma amostra. Qualidade geral das respostas e economia na cobrança total exigem medições adicionais.
 
 ### DUO Intelligence
 
@@ -130,10 +130,12 @@ Os modelos de centenas de bilhões de parâmetros são voltados a estações ou 
 
 | Modo DUO | O que acontece |
 | --- | --- |
-| **Automático** | Usa o tamanho do histórico e palavras do pedido para escolher uma das três estratégias abaixo. No Root, usa redução de contexto. |
-| **API sempre · reduzir contexto** | O modelo local ajuda a enxugar o histórico. O modelo de nuvem gera a resposta. É o modo avaliado no teste de 25,5%. |
-| **Economia** | O modelo local pode responder a pedidos simples. O DUO também pode resumir o histórico antes de recorrer à API. |
-| **Qualidade** | O modelo local refina o pedido e a API gera a resposta. |
+| **Economia** | A API responde. O DUO reduz repetições e consulta o modelo local quando há trechos que precisam de avaliação. Uma conversa curta pode seguir integralmente para a API. |
+| **Prompt** | A IA local estrutura o pedido e sugere critérios de qualidade. A API recebe o pedido preparado, que pode ficar maior. Expanda **Ver prompt enviado** para conferir. |
+
+No **Root**, o modo Prompt usa o modelo local para selecionar critérios de resposta predefinidos. As instruções originais continuam definindo o escopo. Ações simples de criação reconhecidas diretamente pelo ARES podem ser resolvidas no próprio PC. Anexos seguem sem preparação do DUO.
+
+Se a preparação local falhar, a chamada à API é interrompida. Confira o modelo selecionado e o Ollama. A indicação de tokens poupados é uma estimativa baseada nos caracteres removidos.
 
 Para comparar consumo, use a mesma conversa e o mesmo modelo de nuvem com e sem DUO. Compare os tokens de entrada reportados pelo provedor nas duas chamadas.
 
